@@ -17,3 +17,12 @@ cantankerously insistent on not repeating the same mistakes over and
 over again. The patterns captured here are both to remind myself of
 the lessons learned and to arm myself when I find myself defending
 said patterns to others.
+
+## License
+
+The written content of this repository, the guide and its other
+prose, is licensed under
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/):
+see [`LICENSE`](LICENSE). Code, such as skills, an MCP server,
+scripts, and configuration, is licensed under the MIT License: see
+[`LICENSE-CODE`](LICENSE-CODE).
