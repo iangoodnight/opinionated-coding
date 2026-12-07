@@ -1,2 +1,7 @@
 # system files
 .DS_Store
+
+# Local working folders: agent files, notes, disposable drafts
+.claude/
+.planning/
+.tmp/
