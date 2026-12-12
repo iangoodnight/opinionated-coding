@@ -5,12 +5,34 @@ on:
   push:
   pull_request:
 
+# A newer push to a pull request cancels the run still going for the older
+# one. Runs for main are never stopped midway.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# The workflow token starts with no permissions; each job asks for what it
+# needs.
+permissions: {}
+
 jobs:
+  # The pre-commit hooks, against every file, as `task lint` runs them.
   pre-commit:
+    name: pre-commit
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read  # to check out the repository
     steps:
-    - uses: actions/checkout@v7
-    - uses: actions/setup-python@v7
+    - name: Check out the repository
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      with:
+        persist-credentials: false
+
+    - name: Set up Python
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
       with:
         python-version: "3.14"
-    - uses: pre-commit/action@v3.0.1
+
+    - name: Run the pre-commit hooks
+      uses: pre-commit/action@2c7b3805fd2a0fd8c1884dcaebf91fc102a13ecd  # v3.0.1
