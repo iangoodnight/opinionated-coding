@@ -1,8 +1,11 @@
 # .github/workflows/lint.yml
 name: lint
 
+# Pull requests and pushes to main only, so a push to a pull request's
+# branch runs the checks once, not a second time for the push.
 on:
   push:
+    branches: [main]
   pull_request:
 
 # A newer push to a pull request cancels the run still going for the older
