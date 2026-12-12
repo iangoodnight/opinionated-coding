@@ -10,7 +10,7 @@ tasks:
     - command -v pre-commit
 
   lint:
-    desc: Run every pre-commit hook against all files (mirrors CI exactly)
+    desc: Run every pre-commit hook against all files (as CI's pre-commit job does)
     cmds:
     - pre-commit run --all-files
 
