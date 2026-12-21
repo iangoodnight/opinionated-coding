@@ -18,6 +18,22 @@ over again. The patterns captured here are both to remind myself of
 the lessons learned and to arm myself when I find myself defending
 said patterns to others.
 
+## Contents
+
+The first edition is in progress: eleven chapters and an appendix, in
+sections that follow what the reader is doing, code first and then the
+repository. None is published yet, and each chapter is linked here
+once it lands.
+
+- Principles
+- Fundamentals: Comments
+- Code quality: Guardrails
+- Front end: Storybook
+- Collaboration: Version control; Issues and pull requests; Writing
+- Repository: The repository; Dependencies
+- Delivery: Working with agents; Roadmaps and releases
+- Appendix: A new repository, step by step
+
 ## Checks
 
 CI (`.github/workflows/lint.yml`) runs two jobs on every pull request
